@@ -1,0 +1,11 @@
+id_client;id_categorie_client;id_ville;nom;prenom;email
+1;1;1;Randria;Jean;client1@mail.com
+2;2;2;Rakoto;Hery;client2@mail.com
+3;2;3;Rasoanaivo;Fanja;client3@mail.com
+4;2;1;Andriama;Lova;client4@mail.com
+5;2;4;Raher;Tiana;client5@mail.com
+6;2;5;Razan;Zo;client6@mail.com
+7;1;6;Ravelo;Lanto;client7@mail.com
+8;3;2;Andria;Mamy;client8@mail.com
+9;2;7;Rami;Niry;client9@mail.com
+10;3;1;Rabe;Tojo;client10@mail.com

@@ -1,0 +1,139 @@
+@startuml schema_donnees_sources
+
+!define TABLE(name) entity name << (T,#FFAAAA) >>
+!define DIM_TABLE(name) entity name << (D,#AAFFAA) >>
+
+title Schéma des Données Sources - ETL Project
+header Données brutes et dimensions existantes
+
+skinparam backgroundColor #FEFEFE
+skinparam entity {
+    BackgroundColor<<T>> #FFE4E1
+    BackgroundColor<<D>> #E1FFE4
+    BorderColor #333333
+    FontSize 12
+}
+
+' ==========================================
+' TABLES SOURCES BRUTES
+' ==========================================
+
+package "Données Sources Brutes" #FFF5EE {
+    
+    TABLE(clients) {
+        * **id** : INT <<PK>>
+        --
+        nom : VARCHAR
+        prenom : VARCHAR
+        ville : VARCHAR
+        email : VARCHAR
+    }
+    
+    TABLE(produits) {
+        * **code** : VARCHAR <<PK>>
+        --
+        designation : VARCHAR
+        PrixHT : DECIMAL
+    }
+    
+    TABLE(ventes) {
+        * **id_vente** : INT <<PK>>
+        --
+        date : DATE
+        produit : VARCHAR <<FK>>
+        client : INT <<FK>>
+        quantite : INT
+        prix : DECIMAL
+    }
+}
+
+' ==========================================
+' TABLES DIMENSIONS (déjà enrichies)
+' ==========================================
+
+package "Dimensions Existantes" #F0FFF0 {
+    
+    DIM_TABLE(dim_client) {
+        * **id** : INT <<PK>>
+        --
+        nom : VARCHAR
+        prenom : VARCHAR
+        ville : VARCHAR
+        email : VARCHAR
+        categorie_client : VARCHAR
+        .. Valeurs possibles ..
+        VIP | Particulier | Entreprise
+    }
+    
+    DIM_TABLE(dim_produit) {
+        * **code** : VARCHAR <<PK>>
+        --
+        designation : VARCHAR
+        PrixHT : DECIMAL
+        categorie : VARCHAR
+        .. Valeurs possibles ..
+        Alimentaire | Textile | Électronique
+    }
+    
+    DIM_TABLE(dim_temps) {
+        * **date** : DATE <<PK>>
+        --
+        jour : INT
+        mois : INT
+        annee : INT
+    }
+}
+
+' ==========================================
+' RELATIONS
+' ==========================================
+
+ventes }|--|| clients : "client → id"
+ventes }|--|| produits : "produit → code"
+
+clients ..> dim_client : "enrichi avec\ncategorie_client"
+produits ..> dim_produit : "enrichi avec\ncategorie"
+
+note right of ventes
+    **Table de transactions**
+    20 enregistrements
+    Période: 2023-2024
+end note
+
+note bottom of dim_temps
+    **Dimension temporelle**
+    50 dates pré-générées
+    À compléter avec:
+    - trimestre
+    - semestre
+    - nom_mois
+    - nom_jour
+end note
+
+note bottom of dim_client
+    **10 clients**
+    3 catégories:
+    - VIP (2)
+    - Particulier (6)
+    - Entreprise (2)
+end note
+
+note bottom of dim_produit
+    **10 produits**
+    3 catégories:
+    - Alimentaire (7)
+    - Textile (2)
+    - Électronique (1)
+end note
+
+legend right
+    |= Légende |
+    | <#FFE4E1> Table Source Brute |
+    | <#E1FFE4> Dimension Enrichie |
+    | --- | Relation existante |
+    | ... | Transformation ETL |
+endlegend
+
+footer Schéma des données sources pour ETL - BI & Data Analytics
+
+@enduml

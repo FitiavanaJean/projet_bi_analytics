@@ -1,0 +1,91 @@
+2026-01-08 21:28:26 | INFO    | Fichier de log : /mnt/c/Fitiavana_Workspace/Master_1_INSI/BI & Data Analytics/Training/2025_11_25/Output/Logs/etl_2026-01-08_21-28-25.log
+2026-01-08 21:28:26 | INFO    | ============================================================
+2026-01-08 21:28:26 | INFO    |            DÉMARRAGE DU PIPELINE ETL
+2026-01-08 21:28:26 | INFO    | ============================================================
+2026-01-08 21:28:26 | INFO    | ========== EXTRACTION DES DONNÉES ==========
+2026-01-08 21:28:26 | INFO    | ✓ clients.csv : 10 lignes chargées
+2026-01-08 21:28:26 | INFO    | ✓ dim_client.csv : 10 lignes chargées
+2026-01-08 21:28:26 | INFO    | ✓ produits.csv : 10 lignes chargées
+2026-01-08 21:28:26 | INFO    | ✓ dim_produit.csv : 10 lignes chargées
+2026-01-08 21:28:26 | INFO    | ✓ dim_temps.csv : 49 lignes chargées
+2026-01-08 21:28:26 | INFO    | ✓ ventes.csv : 20 lignes chargées
+2026-01-08 21:28:26 | INFO    | ✓ Extraction terminée
+2026-01-08 21:28:26 | INFO    | ========== VALIDATION DES DONNÉES ==========
+2026-01-08 21:28:26 | INFO    | Validation clients.csv ↔ dim_client.csv...
+2026-01-08 21:28:26 | INFO    | ✓ Validation réussie : 10/10 lignes OK
+2026-01-08 21:28:26 | INFO    | Validation produits.csv ↔ dim_produit.csv...
+2026-01-08 21:28:26 | INFO    | ✓ Validation réussie : 10/10 lignes OK
+2026-01-08 21:28:26 | INFO    | Validation clients.csv...
+2026-01-08 21:28:26 | INFO    | ✓ clients.csv validé
+2026-01-08 21:28:26 | INFO    | Validation dim_client.csv...
+2026-01-08 21:28:26 | INFO    | ✓ dim_client.csv validé
+2026-01-08 21:28:26 | INFO    | Validation produits.csv...
+2026-01-08 21:28:26 | INFO    | ✓ produits.csv validé
+2026-01-08 21:28:26 | INFO    | Validation dim_produit.csv...
+2026-01-08 21:28:26 | INFO    | ✓ dim_produit.csv validé
+2026-01-08 21:28:26 | INFO    | Validation dim_temps.csv...
+2026-01-08 21:28:26 | INFO    | ✓ dim_temps.csv validé
+2026-01-08 21:28:26 | INFO    | Validation ventes.csv...
+2026-01-08 21:28:26 | INFO    | ✓ ventes.csv validé
+2026-01-08 21:28:26 | INFO    | ✓ Validation terminée avec succès
+2026-01-08 21:28:26 | INFO    | ========== TRANSFORMATION DES DONNÉES ==========
+2026-01-08 21:28:26 | INFO    | Transformation DIM_CATEGORIE_CLIENT...
+2026-01-08 21:28:26 | INFO    | ✓ 3 catégories créées
+2026-01-08 21:28:26 | INFO    | Transformation DIM_VILLE...
+2026-01-08 21:28:26 | WARNING | DIM_VILLE : 1 valeur(s) vide(s) remplacée(s) par 'Inconnu'
+2026-01-08 21:28:26 | INFO    | ✓ 7 villes créées
+2026-01-08 21:28:26 | INFO    | Transformation DIM_CATEGORIE_PRODUIT...
+2026-01-08 21:28:26 | INFO    | ✓ 3 catégories créées
+2026-01-08 21:28:26 | INFO    | Transformation DIM_CLIENT...
+2026-01-08 21:28:26 | INFO    | ✓ 10 clients transformés
+2026-01-08 21:28:26 | INFO    | Transformation DIM_PRODUIT...
+2026-01-08 21:28:26 | INFO    | ✓ 10 produits transformés
+2026-01-08 21:28:26 | INFO    | Transformation DIM_TEMPS...
+2026-01-08 21:28:26 | INFO    | DIM_TEMPS : 17 date(s) ajoutée(s) depuis ventes.csv
+2026-01-08 21:28:26 | INFO    | ✓ 66 dates dans la dimension temps
+2026-01-08 21:28:26 | INFO    | Transformation FAIT_VENTES...
+2026-01-08 21:28:26 | INFO    | ✓ 20 ventes transformées
+2026-01-08 21:28:26 | INFO    | ✓ Transformation terminée
+2026-01-08 21:28:26 | INFO    | ========== CHARGEMENT DES DONNÉES ==========
+2026-01-08 21:28:26 | INFO    | Dossier de sortie créé : /mnt/c/Fitiavana_Workspace/Master_1_INSI/BI & Data Analytics/Training/2025_11_25/Output/Data/20260108_212826
+2026-01-08 21:28:26 | INFO    | Sauvegarde des fichiers CSV...
+2026-01-08 21:28:26 | INFO    | ✓ dim_categorie_client.csv : 3 lignes exportées
+2026-01-08 21:28:26 | INFO    | ✓ dim_ville.csv : 7 lignes exportées
+2026-01-08 21:28:26 | INFO    | ✓ dim_categorie_produit.csv : 3 lignes exportées
+2026-01-08 21:28:26 | INFO    | ✓ dim_client.csv : 10 lignes exportées
+2026-01-08 21:28:26 | INFO    | ✓ dim_produit.csv : 10 lignes exportées
+2026-01-08 21:28:26 | INFO    | ✓ dim_temps.csv : 66 lignes exportées
+2026-01-08 21:28:26 | INFO    | ✓ fait_ventes.csv : 20 lignes exportées
+2026-01-08 21:28:26 | INFO    | Chargement dans PostgreSQL (schéma: dwh)...
+2026-01-08 21:28:27 | INFO    | ✓ Connecté à PostgreSQL (localhost:5432/datawarehouse)
+2026-01-08 21:28:27 | INFO    | Vidage des tables existantes (TRUNCATE CASCADE)...
+2026-01-08 21:28:28 | INFO    |   ✓ dwh.fait_ventes vidée
+2026-01-08 21:28:28 | INFO    |   ✓ dwh.dim_client vidée
+2026-01-08 21:28:28 | INFO    |   ✓ dwh.dim_produit vidée
+2026-01-08 21:28:28 | INFO    |   ✓ dwh.dim_temps vidée
+2026-01-08 21:28:28 | INFO    |   ✓ dwh.dim_categorie_client vidée
+2026-01-08 21:28:28 | INFO    |   ✓ dwh.dim_ville vidée
+2026-01-08 21:28:28 | INFO    |   ✓ dwh.dim_categorie_produit vidée
+2026-01-08 21:28:28 | INFO    | ✓ dwh.dim_categorie_client : 3 lignes chargées
+2026-01-08 21:28:28 | INFO    | ✓ dwh.dim_ville : 7 lignes chargées
+2026-01-08 21:28:28 | INFO    | ✓ dwh.dim_categorie_produit : 3 lignes chargées
+2026-01-08 21:28:28 | INFO    | ✓ dwh.dim_client : 10 lignes chargées
+2026-01-08 21:28:28 | INFO    | ✓ dwh.dim_produit : 10 lignes chargées
+2026-01-08 21:28:28 | INFO    | ✓ dwh.dim_temps : 66 lignes chargées
+2026-01-08 21:28:28 | INFO    | ✓ dwh.fait_ventes : 20 lignes chargées
+2026-01-08 21:28:28 | INFO    | ✓ Chargement PostgreSQL terminé
+2026-01-08 21:28:28 | INFO    | ✓ Chargement terminé
+2026-01-08 21:28:28 | INFO    | ============================================================
+2026-01-08 21:28:28 | INFO    |            ETL TERMINÉ AVEC SUCCÈS
+2026-01-08 21:28:28 | INFO    | ============================================================
+2026-01-08 21:28:28 | INFO    | Durée totale : 2.54 secondes
+2026-01-08 21:28:28 | INFO    | Fichiers CSV : /mnt/c/Fitiavana_Workspace/Master_1_INSI/BI & Data Analytics/Training/2025_11_25/Output/Data/20260108_212826
+2026-01-08 21:28:28 | INFO    | ============================================================
+2026-01-08 21:28:28 | INFO    | STATISTIQUES :
+2026-01-08 21:28:28 | INFO    |   - dim_categorie_client : 3 lignes
+2026-01-08 21:28:28 | INFO    |   - dim_ville : 7 lignes
+2026-01-08 21:28:28 | INFO    |   - dim_categorie_produit : 3 lignes
+2026-01-08 21:28:28 | INFO    |   - dim_client : 10 lignes
+2026-01-08 21:28:28 | INFO    |   - dim_produit : 10 lignes
+2026-01-08 21:28:28 | INFO    |   - dim_temps : 66 lignes
+2026-01-08 21:28:28 | INFO    |   - fait_ventes : 20 lignes

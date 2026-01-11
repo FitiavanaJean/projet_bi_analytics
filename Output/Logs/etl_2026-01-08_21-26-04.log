@@ -1,0 +1,24 @@
+2026-01-08 21:26:04 | INFO    | Fichier de log : /mnt/c/Fitiavana_Workspace/Master_1_INSI/BI & Data Analytics/Training/2025_11_25/Output/Logs/etl_2026-01-08_21-26-04.log
+2026-01-08 21:26:04 | INFO    | ============================================================
+2026-01-08 21:26:04 | INFO    |            DÉMARRAGE DU PIPELINE ETL
+2026-01-08 21:26:04 | INFO    | ============================================================
+2026-01-08 21:26:04 | INFO    | ========== EXTRACTION DES DONNÉES ==========
+2026-01-08 21:26:04 | INFO    | ✓ clients.csv : 10 lignes chargées
+2026-01-08 21:26:04 | INFO    | ✓ dim_client.csv : 10 lignes chargées
+2026-01-08 21:26:04 | INFO    | ✓ produits.csv : 10 lignes chargées
+2026-01-08 21:26:04 | INFO    | ✓ dim_produit.csv : 10 lignes chargées
+2026-01-08 21:26:04 | INFO    | ✓ dim_temps.csv : 49 lignes chargées
+2026-01-08 21:26:04 | INFO    | ✓ ventes.csv : 20 lignes chargées
+2026-01-08 21:26:04 | INFO    | ✓ Extraction terminée
+2026-01-08 21:26:04 | INFO    | ========== VALIDATION DES DONNÉES ==========
+2026-01-08 21:26:04 | INFO    | Validation clients.csv ↔ dim_client.csv...
+2026-01-08 21:26:04 | INFO    | ✓ Validation réussie : 10/10 lignes OK
+2026-01-08 21:26:04 | INFO    | Validation produits.csv ↔ dim_produit.csv...
+2026-01-08 21:26:04 | INFO    | ✓ Validation réussie : 10/10 lignes OK
+2026-01-08 21:26:04 | INFO    | Validation clients.csv...
+2026-01-08 21:26:04 | INFO    | ✓ clients.csv validé
+2026-01-08 21:26:04 | INFO    | Validation dim_client.csv...
+2026-01-08 21:26:04 | ERROR   | ============================================================
+2026-01-08 21:26:04 | ERROR   |            ETL ARRÊTÉ - ERREUR DE VALIDATION
+2026-01-08 21:26:04 | ERROR   | ============================================================
+2026-01-08 21:26:04 | ERROR   | Erreur : dim_client.csv : catégorie 'VIP' invalide. Valeurs autorisées : ['VIP', 'Particulier', 'Entreprise']

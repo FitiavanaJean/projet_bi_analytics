@@ -1,0 +1,19 @@
+- quantite
+    - somme, moyenne
+    - dim : prix_vente, temps, produits, categorie produits, client, categorie client, ville
+
+- prix_vente
+    - somme, moyenne
+    - dim : quantite, temps, produits, categorie produits, client, categorie client, ville
+
+- produit
+    - count
+    - dim : prix_ht, categorie produit, client, categorie client, ville
+
+- prix_ht
+    - somme, moyenne
+    - dim : produit, categorie produit, client, categorie client, ville
+
+- client
+    - count
+    - dim : categorie client, ville

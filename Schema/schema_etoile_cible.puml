@@ -1,0 +1,174 @@
+@startuml schema_etoile_cible
+
+!define FACT(name) entity name << (F,#FF6B6B) >>
+!define DIM(name) entity name << (D,#4ECDC4) >>
+!define SUBDIM(name) entity name << (S,#FFE66D) >>
+
+title Schéma en Flocon (Snowflake) - Data Warehouse Cible
+header Modèle dimensionnel normalisé pour l'analyse des ventes
+
+skinparam backgroundColor #FEFEFE
+skinparam entity {
+    BackgroundColor<<F>> #FFE5E5
+    BackgroundColor<<D>> #E5FFFC
+    BackgroundColor<<S>> #FFF9E5
+    BorderColor #2C3E50
+    FontSize 12
+    ArrowColor #2C3E50
+}
+
+' ==========================================
+' TABLE DE FAITS CENTRALE
+' ==========================================
+
+FACT(FAIT_VENTES) {
+    * **id_vente** : INT <<PK>>
+    --
+    # id_client : INT <<FK>>
+    # id_produit : VARCHAR <<FK>>
+    # id_temps : DATE <<FK>>
+    --
+    quantite : INT
+    prix_vente : DECIMAL
+}
+
+' ==========================================
+' DIMENSIONS PRINCIPALES
+' ==========================================
+
+DIM(DIM_CLIENT) {
+    * **id_client** : INT <<PK>>
+    --
+    # id_categorie_client : INT <<FK>>
+    # id_ville : INT <<FK>>
+    --
+    nom : VARCHAR
+    prenom : VARCHAR
+    email : VARCHAR
+}
+
+DIM(DIM_PRODUIT) {
+    * **id_produit** : VARCHAR <<PK>>
+    --
+    # id_categorie_produit : INT <<FK>>
+    --
+    designation : VARCHAR
+    prix_ht : DECIMAL
+}
+
+DIM(DIM_TEMPS) {
+    * **id_temps** : DATE <<PK>>
+    --
+    jour : INT
+    mois : INT
+    annee : INT
+    trimestre : INT
+    semestre : INT
+    nom_mois : VARCHAR
+    nom_jour : VARCHAR
+    est_weekend : BOOLEAN
+}
+
+' ==========================================
+' SOUS-DIMENSIONS (Normalisation)
+' ==========================================
+
+SUBDIM(DIM_CATEGORIE_CLIENT) {
+    * **id_categorie_client** : INT <<PK>>
+    --
+    libelle_categorie : VARCHAR
+    .. Valeurs ..
+    VIP | Particulier | Entreprise
+}
+
+SUBDIM(DIM_VILLE) {
+    * **id_ville** : INT <<PK>>
+    --
+    nom_ville : VARCHAR
+    .. Valeurs ..
+    Tana | Fianara | Majunga
+    Tamatave | Diego | Tulear
+}
+
+SUBDIM(DIM_CATEGORIE_PRODUIT) {
+    * **id_categorie_produit** : INT <<PK>>
+    --
+    libelle_categorie : VARCHAR
+    .. Valeurs ..
+    Alimentaire | Textile | Électronique
+}
+
+' ==========================================
+' RELATIONS - Étoile (Fait vers Dimensions)
+' ==========================================
+
+DIM_CLIENT ||--o{ FAIT_VENTES : ""
+DIM_PRODUIT ||--o{ FAIT_VENTES : ""
+DIM_TEMPS ||--o{ FAIT_VENTES : ""
+
+' ==========================================
+' RELATIONS - Flocon (Dimensions vers Sous-Dimensions)
+' ==========================================
+
+DIM_CATEGORIE_CLIENT ||--o{ DIM_CLIENT : ""
+DIM_VILLE ||--o{ DIM_CLIENT : ""
+DIM_CATEGORIE_PRODUIT ||--o{ DIM_PRODUIT : ""
+
+' ==========================================
+' NOTES ET ANNOTATIONS
+' ==========================================
+
+note top of FAIT_VENTES
+    <b>Table de Faits</b>
+    ════════════════
+    Granularité: 1 ligne = 1 vente
+    
+    <b>Attributs:</b>
+    • quantite
+    • prix_vente
+end note
+
+note left of DIM_CLIENT
+    <b>Dimension Client</b>
+    ════════════════
+    Hiérarchie:
+    categorie_client
+        └── client
+    
+    Liée à:
+    • DIM_CATEGORIE_CLIENT
+    • DIM_VILLE
+end note
+
+note right of DIM_PRODUIT
+    <b>Dimension Produit</b>
+    ════════════════
+    Hiérarchie:
+    categorie_produit
+        └── produit
+    
+    Liée à:
+    • DIM_CATEGORIE_PRODUIT
+end note
+
+note bottom of DIM_TEMPS
+    <b>Dimension Temps</b>
+    ════════════════
+    Hiérarchie:
+    annee
+        └── semestre
+            └── trimestre
+                └── mois
+                    └── jour
+end note
+
+legend right
+    |= Type |= Description |
+    | <#FFE5E5> FAIT | Table de faits centrale |
+    | <#E5FFFC> DIM | Dimensions principales |
+    | <#FFF9E5> SUBDIM | Sous-dimensions (flocon) |
+endlegend
+
+footer Schéma en Flocon - Data Warehouse pour analyse des ventes
+
+@enduml

@@ -1,0 +1,11 @@
+id;nom;prenom;ville;email;categorie_client
+1;Randria;Jean;Tana;client1@mail.com;VIP
+2;Rakoto;Hery;Fianara;client2@mail.com;Particulier
+3;Rasoanaivo;Fanja;Majunga;client3@mail.com;Particulier
+4;Andriama;Lova;Tana;client4@mail.com;Particulier
+5;Raher;Tiana;;client5@mail.com;Particulier
+6;Razan;Zo;Tamatave;client6@mail.com;Particulier
+7;Ravelo;Lanto;Diego;client7@mail.com;VIP
+8;Andria;Mamy;Fianara;client8@mail.com;Entreprise
+9;Rami;Niry;Tulear;client9@mail.com;Particulier
+10;Rabe;Tojo;Tana;client10@mail.com;Entreprise
